@@ -1,0 +1,29 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: valeriaone-valeria-one_server_1
+      APP_PORT: 8000
+
+  server:
+    image: ghcr.io/valeriaone/valeria-one-app@sha256:c11521aa30b6852e4c8992eb0053a3cc48fda0d01bc6dd9d3a5ebf1c295acb59
+    restart: on-failure
+    environment:
+      - VO_DATABASE_URL=postgresql+psycopg://vo:${APP_VALERIAONE_VALERIA_ONE_DB_PASSWORD}@valeriaone-valeria-one_db_1:5432/valeria_one
+      - VO_PUBLIC_URL=http://${DEVICE_DOMAIN_NAME}:8571
+      - VO_SIGNUP=closed
+    volumes:
+      - ${APP_DATA_DIR}/data/app:/data
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16@sha256:07abc3f43c9395b0bdbbab36bc25ddb0e8d83cd4fcafb5fb7d6abe14ff156dd8
+    restart: on-failure
+    environment:
+      - POSTGRES_USER=vo
+      - POSTGRES_PASSWORD=${APP_VALERIAONE_VALERIA_ONE_DB_PASSWORD}
+      - POSTGRES_DB=valeria_one
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/var/lib/postgresql/data

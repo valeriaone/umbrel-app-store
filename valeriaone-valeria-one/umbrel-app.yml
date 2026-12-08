@@ -1,0 +1,35 @@
+manifestVersion: 1
+id: valeriaone-valeria-one
+category: automation
+name: Valeria One
+version: "0.67.7"
+tagline: The open-source back office for any business
+icon: https://raw.githubusercontent.com/valeriaone/umbrel-app-store/main/valeriaone-valeria-one/icon.svg
+description: >-
+  Valeria One is a self-hosted business back office in one app: a website with an online store and online
+  bookings, a CRM with follow-ups and NPS surveys, invoicing (including Mexican CFDI 4.0), gift cards, and an AI
+  website assistant.
+
+
+  AI, messaging and payments are optional and use your OWN provider accounts (OpenAI/Anthropic/Gemini, Twilio or
+  Meta, Stripe, Facturapi). It runs fine with no AI key at all.
+
+
+  First run: open Settings → Troubleshoot → Valeria One on your Umbrel, find the line ending in
+  "open this link once to create your admin account", and open that link to create your account. Licensed AGPL-3.0.
+releaseNotes: ""
+developer: valAI
+website: https://valeriaone.valai.mx
+dependencies: []
+repo: https://github.com/valeriaone/valeria-one
+support: https://github.com/valeriaone/valeria-one/issues
+port: 8571
+gallery:
+  - https://raw.githubusercontent.com/valeriaone/umbrel-app-store/main/valeriaone-valeria-one/1.webp
+  - https://raw.githubusercontent.com/valeriaone/umbrel-app-store/main/valeriaone-valeria-one/2.webp
+  - https://raw.githubusercontent.com/valeriaone/umbrel-app-store/main/valeriaone-valeria-one/3.webp
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: valAI
+submission: https://github.com/valeriaone/umbrel-app-store
